@@ -1,0 +1,951 @@
+  <!DOCTYPE html>
+  <html lang="en">
+  <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Wealth Rocket | Free Global SIP & Investment Calculator</title>
+
+      <!-- SEO & Meta (Global) -->
+      <meta name="description" content="Free SIP and investment calculator with a gamified space journey. Calculate maturity value of monthly recurring
+  investments worldwide. Works offline, mobile-friendly, no signup required.">
+      <meta name="keywords" content="SIP calculator, investment calculator, compound interest calculator, mutual fund calculator, recurring investment
+  calculator, investment growth calculator, monthly investment calculator, SIP returns calculator, wealth calculator, financial planning calculator,
+  investment maturity calculator, free investment calculator">
+      <meta name="author" content="Your Name">
+      <meta name="robots" content="index, follow">
+      <meta name="theme-color" content="#6366f1">
+
+      <!-- Open Graph -->
+      <meta property="og:type" content="website">
+      <meta property="og:url" content="https://yourusername.github.io/sip-calculator/">
+      <meta property="og:title" content="Wealth Rocket | Free Global SIP & Investment Calculator">
+      <meta property="og:description" content="Free SIP and investment calculator with a gamified space journey. Calculate maturity value worldwide.">
+      <meta property="og:image" content="https://yourusername.github.io/sip-calculator/og-image.png">
+
+      <!-- Twitter -->
+      <meta name="twitter:card" content="summary_large_image">
+      <meta name="twitter:title" content="Wealth Rocket | Free Global SIP & Investment Calculator">
+      <meta name="twitter:description" content="Free SIP and investment calculator for global investors.">
+
+      <link rel="canonical" href="https://yourusername.github.io/sip-calculator/">
+
+      <style>
+          :root {
+              --bg: #020617;
+              --card: rgba(30, 41, 59, 0.7);
+              --card-border: rgba(255, 255, 255, 0.16);
+              --input-bg: #ffffff;
+              --input-text: #0f172a;
+              --text: #f8fafc;
+              --muted: #94a3b8;
+              --primary: #6366f1;
+              --primary-glow: rgba(99, 102, 241, 0.5);
+              --primary-hover: #4f46e5;
+              --success: #10b981;
+              --warning: #f59e0b;
+              --danger: #ef4444;
+              --accent: #38bdf8;
+              --space: radial-gradient(circle at 50% 50%, #1e1b4b 0%, #020617 100%);
+          }
+
+          * { box-sizing: border-box; margin: 0; padding: 0; }
+
+          html { scroll-behavior: smooth; tap-highlight-color: transparent; }
+
+          body {
+              font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+              background: var(--space);
+              background-attachment: fixed;
+              color: var(--text);
+              line-height: 1.6;
+              min-height: 100vh;
+              padding: env(safe-area-inset-top) 16px env(safe-area-inset-bottom) 16px;
+              overflow-x: hidden;
+          }
+
+          .container { max-width: 640px; margin: 0 auto; }
+
+          /* Stars background */
+          .stars {
+              position: fixed;
+              top: 0; left: 0; width: 100%; height: 100%;
+              z-index: -1;
+              opacity: 0.35;
+              pointer-events: none;
+              background-image:
+                  radial-gradient(2px 2px at 20px 30px, #eee, rgba(0,0,0,0)),
+                  radial-gradient(2px 2px at 40px 70px, #fff, rgba(0,0,0,0)),
+                  radial-gradient(1px 1px at 90px 40px, #ddd, rgba(0,0,0,0)),
+                  radial-gradient(2px 2px at 160px 120px, #fff, rgba(0,0,0,0)),
+                  radial-gradient(1px 1px at 220px 80px, #ddd, rgba(0,0,0,0));
+              background-repeat: repeat;
+              background-size: 200px 200px;
+          }
+
+          /* Header */
+          header {
+              text-align: center;
+              padding: 24px 0 12px;
+              animation: fadeInDown 0.8s ease-out;
+          }
+
+          header h1 {
+              font-size: clamp(1.6rem, 6vw, 2.2rem);
+              margin-bottom: 6px;
+              color: var(--text);
+              text-shadow: 0 0 20px var(--primary-glow);
+              letter-spacing: -1px;
+          }
+
+          header p.subtitle {
+              font-size: 0.9rem;
+              color: var(--muted);
+          }
+
+          .level-badge {
+              display: inline-block;
+              margin-top: 10px;
+              padding: 6px 14px;
+              background: var(--card);
+              border: 1px solid var(--card-border);
+              border-radius: 50px;
+              color: var(--accent);
+              font-size: 0.8rem;
+              font-weight: 700;
+              letter-spacing: 1px;
+              animation: pulse 3s infinite;
+          }
+
+          /* Currency Passport */
+          .passport-section {
+              margin: 20px 0;
+              animation: fadeIn 0.8s ease-out 0.2s both;
+          }
+
+          .passport-section h2 {
+              font-size: 1rem;
+              color: var(--muted);
+              text-transform: uppercase;
+              letter-spacing: 1.5px;
+              margin-bottom: 14px;
+              display: flex;
+              align-items: center;
+              gap: 8px;
+          }
+
+          .passport-grid {
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+              gap: 12px;
+          }
+
+          .currency-card {
+              background: var(--card);
+              border: 2px solid var(--card-border);
+              border-radius: 16px;
+              padding: 16px 12px;
+              text-align: center;
+              cursor: pointer;
+              transition: all 0.25s;
+              position: relative;
+              overflow: hidden;
+              color: var(--text);
+          }
+
+          .currency-card:hover {
+              border-color: var(--primary);
+              transform: translateY(-4px);
+              box-shadow: 0 8px 24px var(--primary-glow);
+          }
+
+          .currency-card.active {
+              border-color: var(--primary);
+              background: rgba(99, 102, 241, 0.25);
+              box-shadow: 0 0 0 4px var(--primary-glow);
+              color: white;
+          }
+
+          .currency-card .flag {
+              font-size: 2.2rem;
+              margin-bottom: 8px;
+              display: block;
+          }
+
+          .currency-card .name {
+              font-weight: 700;
+              font-size: 0.95rem;
+              margin-bottom: 4px;
+          }
+
+          .currency-card .tag {
+              font-size: 0.7rem;
+              color: var(--muted);
+              font-style: italic;
+          }
+
+          /* Controls */
+          .controls-section {
+              background: var(--card);
+              border: 1px solid var(--card-border);
+              border-radius: 20px;
+              padding: 24px;
+              margin-bottom: 24px;
+              animation: fadeInUp 0.8s ease-out 0.3s both;
+          }
+
+          .controls-section h2 {
+              font-size: 1rem;
+              color: var(--muted);
+              text-transform: uppercase;
+              letter-spacing: 1.5px;
+              margin-bottom: 20px;
+              display: flex;
+              align-items: center;
+              gap: 8px;
+          }
+
+          .control-group { margin-bottom: 22px; }
+
+          .control-group label {
+              display: flex;
+              justify-content: space-between;
+              font-size: 0.85rem;
+              color: var(--muted);
+              margin-bottom: 8px;
+              font-weight: 600;
+          }
+
+          .slider-val {
+              font-size: 1.1rem;
+              font-weight: 800;
+              color: var(--accent);
+          }
+
+          .unit {
+              font-size: 0.75rem;
+              color: var(--muted);
+              margin-top: 6px;
+              display: block;
+          }
+
+          /* Range Slider - High Contrast */
+          input[type="range"] {
+              width: 100%;
+              cursor: pointer;
+              accent-color: var(--primary);
+              -webkit-appearance: none;
+              height: 6px;
+              background: #334155;
+              border-radius: 3px;
+              outline: none;
+          }
+
+          input[type="range"]::-webkit-slider-thumb {
+              -webkit-appearance: none;
+              appearance: none;
+              width: 18px;
+              height: 18px;
+              background: var(--primary);
+              border-radius: 50%;
+              cursor: pointer;
+              box-shadow: 0 0 10px var(--primary-glow);
+              border: 2px solid white;
+          }
+
+          input[type="range"]::-moz-range-thumb {
+              width: 18px;
+              height: 18px;
+              background: var(--primary);
+              border-radius: 50%;
+              cursor: pointer;
+              box-shadow: 0 0 10px var(--primary-glow);
+              border: 2px solid white;
+          }
+
+          /* Rocket Visual */
+          .rocket-section {
+              margin-bottom: 24px;
+              animation: fadeIn 0.8s ease-out 0.4s both;
+          }
+
+          .rocket-wrap {
+              position: relative;
+              height: 200px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+          }
+
+          .orbit-line {
+              position: absolute;
+              top: 50%; left: 0; right: 0;
+              height: 2px;
+              background: linear-gradient(90deg, transparent, rgba(99,102,241,0.3), transparent);
+              border-radius: 2px;
+              z-index: 1;
+          }
+
+          .rocket {
+              font-size: 2.5rem;
+              position: absolute;
+              top: 50%;
+              left: 0;
+              transform: translate(-50%, -50%);
+              z-index: 2;
+              transition: left 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+              filter: drop-shadow(0 4px 8px rgba(0,0,0,0.6));
+          }
+
+          .rocket-trail {
+              position: absolute;
+              top: 50%; left: 0;
+              width: 0;
+              height: 4px;
+              background: linear-gradient(90deg, var(--primary), transparent);
+              z-index: 0;
+              border-radius: 2px;
+              transition: width 1.2s ease;
+          }
+
+          .mission-stat {
+              text-align: center;
+              margin-top: 16px;
+              font-size: 0.85rem;
+              color: var(--muted);
+          }
+
+          /* Results Grid - High Contrast */
+          .results-grid {
+              display: grid;
+              grid-template-columns: repeat(3, 1fr);
+              gap: 12px;
+              margin-bottom: 24px;
+              animation: fadeInUp 0.8s ease-out 0.5s both;
+          }
+
+          .result-box {
+              background: rgba(255, 255, 255, 0.06);
+              border: 1px solid var(--card-border);
+              border-radius: 16px;
+              padding: 18px 12px;
+              text-align: center;
+              position: relative;
+              overflow: hidden;
+              color: var(--text);
+          }
+
+          .result-box::before {
+              content: "";
+              position: absolute;
+              top: 0; left: 0; right: 0;
+              height: 4px;
+              background: linear-gradient(90deg, var(--primary), var(--accent));
+          }
+
+          .result-box .label {
+              font-size: 0.7rem;
+              color: var(--muted);
+              text-transform: uppercase;
+              letter-spacing: 0.8px;
+              margin-bottom: 8px;
+              display: block;
+          }
+
+          .result-box .value {
+              font-size: clamp(1.1rem, 4vw, 1.6rem);
+              font-weight: 800;
+              color: var(--text);
+              display: block;
+              text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+          }
+
+          .value.green { color: var(--success); }
+          .value.blue { color: var(--accent); }
+          .value.gold { color: var(--warning); }
+
+          /* Captain's Story - Light bg for readability */
+          .story-section {
+              background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(236,72,153,0.08));
+              border: 1px solid rgba(255,255,255,0.18);
+              border-radius: 18px;
+              padding: 24px;
+              margin-bottom: 24px;
+              animation: fadeIn 0.8s ease-out 0.6s both;
+              color: var(--text);
+          }
+
+          .story-section h3 {
+              color: var(--accent);
+              font-size: 1rem;
+              margin-bottom: 12px;
+              display: flex;
+              align-items: center;
+              gap: 8px;
+          }
+
+          #story-text {
+              font-size: 1.05rem;
+              color: var(--text);
+              line-height: 1.6;
+              min-height: 60px;
+              font-weight: 500;
+          }
+
+          /* Year Table */
+          table {
+              width: 100%;
+              border-collapse: collapse;
+              margin-bottom: 24px;
+              font-size: 0.85rem;
+              animation: fadeIn 0.8s ease-out 0.7s both;
+          }
+
+          th, td {
+              padding: 11px 10px;
+              text-align: left;
+              border-bottom: 1px solid var(--card-border);
+          }
+
+          th {
+              background: rgba(99, 102, 241, 0.15);
+              color: var(--accent);
+              font-weight: 700;
+              text-transform: uppercase;
+              font-size: 0.7rem;
+              letter-spacing: 0.6px;
+          }
+
+          tr:last-child td { border-bottom: none; }
+          tr:hover { background: rgba(99, 102, 241, 0.08); }
+
+          td .amount {
+              font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+              font-weight: 700;
+              color: var(--text);
+          }
+
+          /* Support Section */
+          .tip {
+              background: rgba(255, 255, 255, 0.05);
+              border: 1px solid var(--card-border);
+              border-radius: 20px;
+              padding: 24px;
+              text-align: center;
+              margin-top: 30px;
+              animation: fadeInUp 0.8s ease-out 0.8s both;
+          }
+
+          .tip h3 {
+              color: var(--accent);
+              margin-bottom: 12px;
+              font-size: 1.1rem;
+          }
+
+          .tip p {
+              color: var(--muted);
+              font-size: 0.85rem;
+              margin-bottom: 18px;
+          }
+
+          .btn-group {
+              display: flex;
+              gap: 8px;
+              justify-content: center;
+              flex-wrap: wrap;
+          }
+
+          .btn {
+              padding: 10px 16px;
+              border-radius: 12px;
+              text-decoration: none;
+              font-weight: 700;
+              font-size: 0.85rem;
+              transition: transform 0.15s, filter 0.15s;
+              border: none;
+              cursor: pointer;
+              display: inline-flex;
+              align-items: center;
+              gap: 6px;
+          }
+
+          .btn:active { transform: scale(0.95); }
+
+          .btn-bmc {
+              background: #ffdd00;
+              color: #000;
+          }
+
+          .btn-outline {
+              background: transparent;
+              color: var(--accent);
+              border: 1px solid var(--accent);
+          }
+
+          /* Confetti */
+          #confetti {
+              position: fixed;
+              top: 0; left: 0; width: 100%; height: 100%;
+              pointer-events: none;
+              z-index: 9999;
+          }
+
+          footer {
+              text-align: center;
+              padding: 40px 0 20px;
+              color: var(--muted);
+              font-size: 0.75rem;
+          }
+
+          /* Animations */
+          @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+          @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+          @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+          @keyframes pulse {
+              0%, 100% { transform: scale(1); opacity: 0.8; }
+              50% { transform: scale(1.05); opacity: 1; }
+          }
+
+          /* Responsive */
+          @media (max-width: 480px) {
+              .results-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+              .result-box { padding: 14px 8px; }
+              .result-box .value { font-size: 1.1rem; }
+              .controls-section { padding: 20px 16px; }
+              .rocket-wrap { height: 160px; }
+          }
+
+          @media (max-width: 360px) {
+              .results-grid { grid-template-columns: 1fr; }
+          }
+      </style>
+  </head>
+  <body>
+
+  <div class="stars" id="stars"></div>
+
+  <div class="container">
+      <header>
+          <h1>🚀 Wealth Rocket</h1>
+          <p class="subtitle">SIP & Investment Calculator • Global • Offline • Free</p>
+          <div class="level-badge" id="level-badge">Cadet</div>
+      </header>
+
+      <!-- Currency Passport -->
+      <section class="passport-section">
+          <h2>🎫 Choose Your Financial Destination</h2>
+          <div class="passport-grid" id="passport-grid"></div>
+      </section>
+
+      <!-- Controls -->
+      <section class="controls-section">
+          <h2>🎮 Mission Controls</h2>
+
+          <div class="control-group">
+              <label>
+                  Monthly Investment <span class="slider-val" id="monthly-val">$500</span>
+              </label>
+              <input type="range" id="monthly" min="10" max="10000" value="500" step="10">
+              <span class="unit">Amount invested every month</span>
+          </div>
+
+          <div class="control-group">
+              <label>
+                  Expected Annual Return <span class="slider-val" id="rate-val">10%</span>
+              </label>
+              <input type="range" id="rate" min="1" max="25" value="10" step="0.5">
+              <span class="unit">Stocks / funds: 7–12% typically</span>
+          </div>
+
+          <div class="control-group">
+              <label>
+                  Journey Duration <span class="slider-val" id="years-val">10 Years</span>
+              </label>
+              <input type="range" id="years" min="1" max="40" value="10" step="1">
+              <span class="unit">Stay invested for the long term</span>
+          </div>
+      </section>
+
+      <!-- Rocket Visual -->
+      <section class="rocket-section">
+          <div class="rocket-wrap">
+              <div class="orbit-line"></div>
+              <div class="rocket-trail" id="rocket-trail"></div>
+              <div class="rocket" id="rocket">🚀</div>
+          </div>
+          <div class="mission-stat" id="mission-stat">Orbit: Earth</div>
+      </section>
+
+      <!-- Results -->
+      <div class="results-grid">
+          <div class="result-box">
+              <span class="label">Total Invested</span>
+              <span class="value blue" id="total-invested">$0</span>
+          </div>
+          <div class="result-box">
+              <span class="label">Estimated Gains</span>
+              <span class="value green" id="total-gains">$0</span>
+          </div>
+          <div class="result-box">
+              <span class="label">Maturity Value</span>
+              <span class="value gold" id="maturity-value">$0</span>
+          </div>
+      </div>
+
+      <!-- Captain's Log -->
+      <section class="story-section">
+          <h3>📜 Captain's Log</h3>
+          <p id="story-text">Enter your mission parameters to begin the journey.</p>
+      </section>
+
+      <!-- Year Table -->
+      <table>
+          <thead>
+              <tr><th>Year</th><th>Invested</th><th>Value</th></tr>
+          </thead>
+          <tbody id="year-table"></tbody>
+      </table>
+
+      <!-- Support -->
+      <div class="tip">
+          <h3>Found it useful?</h3>
+          <p>This tool is free, ad-free, and works offline. No signup required.</p>
+          <div class="btn-group">
+              <a href="#" class="btn btn-bmc" id="bmc-link" target="_blank">Buy Me Coffee</a>
+              <button class="btn btn-outline" id="share-btn">Share</button>
+          </div>
+          <p style="font-size:0.7rem; color:#64748b; margin-top:12px;">Replace the link with your own support page (PayPal, Ko-fi, etc.).</p>
+      </div>
+
+      <footer>
+          <p>Built with vanilla JS. Runs entirely in your browser. No data leaves your device.</p>
+          <p>&copy; <span id="year"></span> Your Name</p>
+      </footer>
+  </div>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti"></canvas>
+
+  <script>
+      // --- Config ---
+      const YEAR = document.getElementById('year');
+      YEAR.textContent = new Date().getFullYear();
+
+      // --- Elements ---
+      const passportGrid = document.getElementById('passport-grid');
+      const currencyBtns = [];
+      let currentSymbol = '$';
+      let currentCode = 'USD';
+      let currentTheme = '#6366f1';
+
+      const monthlyInput = document.getElementById('monthly');
+      const rateInput = document.getElementById('rate');
+      const yearsInput = document.getElementById('years');
+      const monthlyVal = document.getElementById('monthly-val');
+      const rateVal = document.getElementById('rate-val');
+      const yearsVal = document.getElementById('years-val');
+
+      const totalInvestedEl = document.getElementById('total-invested');
+      const totalGainsEl = document.getElementById('total-gains');
+      const maturityValueEl = document.getElementById('maturity-value');
+      const yearTableBody = document.getElementById('year-table');
+      const storyText = document.getElementById('story-text');
+      const levelBadge = document.getElementById('level-badge');
+      const missionStat = document.getElementById('mission-stat');
+      const rocket = document.getElementById('rocket');
+      const rocketTrail = document.getElementById('rocket-trail');
+      const bmcLink = document.getElementById('bmc-link');
+      const shareBtn = document.getElementById('share-btn');
+
+      let chartInstance = null;
+      let calcTimeout = null;
+
+      // --- Currency Data ---
+      const currencies = [
+          { symbol: '$', code: 'USD', flag: '🇺🇸', name: 'US Dollar', tag: 'Land of the $5 coffee' },
+          { symbol: '€', code: 'EUR', flag: '🇪🇺', name: 'Euro', tag: 'Small coffee, big math' },
+          { symbol: '£', code: 'GBP', flag: '🇬🇧', name: 'British Pound', tag: 'Tea and queues' },
+          { symbol: '₹', code: 'INR', flag: '🇮🇳', name: 'Indian Rupee', tag: 'Spicy returns' },
+          { symbol: '¥', code: 'JPY', flag: '🇯🇵', name: 'Japanese Yen', tag: 'So many zeros' },
+          { symbol: 'C$', code: 'CAD', flag: '🇨🇦', name: 'Canadian Dollar', tag: 'Polite money' },
+          { symbol: 'A$', code: 'AUD', flag: '🇦🇺', name: 'Australian Dollar', tag: 'Kangaroo currency' },
+          { symbol: 'S$', code: 'SGD', flag: '🇸🇬', name: 'Singapore Dollar', tag: 'Tiny but mighty' },
+      ];
+
+      const themeColors = {
+          USD: '#3b82f6', EUR: '#009cde', GBP: '#0057b8', INR: '#ff9933',
+          JPY: '#bc002d', CAD: '#ff0000', AUD: '#00008b', SGD: '#e60012'
+      };
+
+      // --- Build Passport ---
+      currencies.forEach((c, i) => {
+          const card = document.createElement('button');
+          card.className = 'currency-card' + (i === 0 ? ' active' : '');
+          card.innerHTML = `
+              <span class="flag">${c.flag}</span>
+              <div class="name">${c.name} ${c.symbol}</div>
+              <div class="tag">${c.tag}</div>
+          `;
+          card.addEventListener('click', () => {
+              currencyBtns.forEach(b => b.classList.remove('active'));
+              card.classList.add('active');
+              currentSymbol = c.symbol;
+              currentCode = c.code;
+              currentTheme = themeColors[c.code] || '#6366f1';
+              document.documentElement.style.setProperty('--primary', currentTheme);
+              calculate();
+          });
+          passportGrid.appendChild(card);
+          currencyBtns.push(card);
+      });
+
+      // --- Formatting ---
+      function formatNum(num) {
+          return num.toLocaleString(undefined, { maximumFractionDigits: 0 });
+      }
+
+      function formatMoney(num) {
+          return currentSymbol + formatNum(num);
+      }
+
+      // --- Story / Analogies ---
+      function getCaptainsLog(maturity, invested, years) {
+          const gain = maturity - invested;
+          if (maturity < 1000) {
+              return {
+                  text: `Your rocket is still on the launchpad. ${formatMoney(maturity)} buys roughly ${Math.floor(maturity/5)} fancy coffees. Every journey
+  starts with a single sip... I mean, sip.`,
+                  emoji: '☕',
+                  level: 'Ground Control',
+                  orbit: 'Earth Surface'
+              };
+          }
+          if (maturity < 10000) {
+              return {
+                  text: `You've reached Low Earth Orbit! ${formatMoney(maturity)} could buy ${Math.floor(maturity/15)} avocado toasts. Millennials weep.`,
+                  emoji: '🌍',
+                  level: 'Orbit Cadet',
+                  orbit: 'Low Earth Orbit'
+              };
+          }
+          if (maturity < 50000) {
+              return {
+                  text: `The Moon is calling! ${formatMoney(maturity)} is enough for a used car, or approximately ${Math.floor(maturity/3)} cinema
+  tickets.`,
+                  emoji: '🌕',
+                  level: 'Lunar Explorer',
+                  orbit: 'The Moon'
+              };
+          }
+          if (maturity < 100000) {
+              return {
+                  text: `Mars Colony achieved! ${formatMoney(maturity)} could fund a down payment on Earth real estate, or a very fancy spaceship ticket.`,
+                  emoji: '🔴',
+                  level: 'Martian Settler',
+                  orbit: 'Mars Orbit'
+              };
+          }
+          if (maturity < 500000) {
+              return {
+                  text: `Jupiter is jealous. With ${formatMoney(maturity)}, you could retire early or buy a private island in a video game.`,
+                  emoji: '♃',
+                  level: 'Jovian Commander',
+                  orbit: 'Jupiter'
+              };
+          }
+          if (maturity < 1000000) {
+              return {
+                  text: `Andromeda awaits! ${formatMoney(maturity)} puts you in serious wealth territory. Your money is now basically a small galaxy.`,
+                  emoji: '🌌',
+                  level: 'Galactic Baron',
+                  orbit: 'Andromeda'
+              };
+          }
+          return {
+              text: `LEGENDARY. ${formatMoney(maturity)} — you're basically a dragon sitting on a hoard of gold. Financial freedom unlocked.`,
+              emoji: '👑',
+              level: 'Cosmic Emperor',
+              orbit: 'Beyond the Stars'
+          };
+      }
+
+      // --- Count Up ---
+      function countUp(el, target, duration = 900) {
+          const startTime = performance.now();
+          const startValue = parseFloat(el.dataset.current || 0);
+          function update(now) {
+              const elapsed = now - startTime;
+              const progress = Math.min(elapsed / duration, 1);
+              const ease = 1 - Math.pow(1 - progress, 3);
+              const value = startValue + (target - startValue) * ease;
+              el.textContent = formatMoney(value);
+              el.dataset.current = value;
+              if (progress < 1) {
+                  requestAnimationFrame(update);
+              }
+          }
+          requestAnimationFrame(update);
+      }
+
+      // --- Confetti ---
+      function fireConfetti() {
+          const canvas = document.getElementById('confetti');
+          const ctx = canvas.getContext('2d');
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+
+          const particles = [];
+          const colors = ['#6366f1', '#ec4899', '#38bdf8', '#10b981', '#f59e0b'];
+          const particleCount = 100;
+
+          for (let i = 0; i < particleCount; i++) {
+              particles.push({
+                  x: canvas.width / 2, y: canvas.height / 2,
+                  vx: (Math.random() - 0.5) * 18,
+                  vy: (Math.random() - 0.5) * 18 - 8,
+                  color: colors[Math.floor(Math.random() * colors.length)],
+                  size: Math.random() * 7 + 3,
+                  life: 100, decay: Math.random() * 2 + 1
+              });
+          }
+
+          function animate() {
+              ctx.clearRect(0, 0, canvas.width, canvas.height);
+              let active = 0;
+              for (let i = 0; i < particles.length; i++) {
+                  const p = particles[i];
+                  if (p.life <= 0) continue;
+                  active++;
+                  p.x += p.vx; p.y += p.vy; p.vy += 0.5;
+                  p.life -= p.decay;
+                  ctx.globalAlpha = p.life / 100;
+                  ctx.fillStyle = p.color;
+                  ctx.fillRect(p.x, p.y, p.size, p.size);
+              }
+              if (active > 0) requestAnimationFrame(animate);
+          }
+          animate();
+      }
+
+      // --- Calculate ---
+      function calculate() {
+          clearTimeout(calcTimeout);
+          calcTimeout = setTimeout(() => {
+              const P = parseFloat(monthlyInput.value) || 0;
+              const annualRate = parseFloat(rateInput.value) || 0;
+              const years = parseFloat(yearsInput.value) || 0;
+
+              // Update slider display labels
+              monthlyVal.textContent = formatMoney(P);
+              rateVal.textContent = annualRate + '%';
+              yearsVal.textContent = years + ' Year' + (years > 1 ? 's' : '');
+
+              if (P <= 0 || years <= 0) {
+                  totalInvestedEl.textContent = formatMoney(0);
+                  totalGainsEl.textContent = formatMoney(0);
+                  maturityValueEl.textContent = formatMoney(0);
+                  yearTableBody.innerHTML = '';
+                  storyText.textContent = 'Enter your mission parameters to begin the journey.';
+                  levelBadge.textContent = 'Cadet';
+                  missionStat.textContent = 'Orbit: Earth';
+                  rocket.style.left = '0%';
+                  rocketTrail.style.width = '0%';
+                  return;
+              }
+
+              const r = annualRate / 12 / 100;
+              const n = years * 12;
+              const factor = (Math.pow(1 + r, n) - 1) / r;
+              const maturity = P * factor * (1 + r);
+              const invested = P * n;
+              const gains = maturity - invested;
+
+              // Animate counters
+              countUp(totalInvestedEl, invested);
+              countUp(totalGainsEl, gains);
+              countUp(maturityValueEl, maturity);
+
+              // Yearly table
+              yearTableBody.innerHTML = '';
+              for (let y = 1; y <= years; y++) {
+                  const months = y * 12;
+                  const f = (Math.pow(1 + r, months) - 1) / r;
+                  const val = P * f * (1 + r);
+                  const inv = P * months;
+                  const row = document.createElement('tr');
+                  row.innerHTML = `<td>Year ${y}</td><td class="amount">${formatMoney(inv)}</td><td class="amount">${formatMoney(val)}</td>`;
+                  yearTableBody.appendChild(row);
+              }
+
+              // Rocket position
+              const progressPct = Math.min((maturity / (P * 40 * 12)) * 100, 100);
+              const leftPos = Math.min(progressPct, 95);
+              rocket.style.left = leftPos + '%';
+              rocketTrail.style.width = leftPos + '%';
+
+              let orbitName = 'Earth Surface';
+              if (maturity >= 1000) orbitName = 'Low Earth Orbit';
+              if (maturity >= 10000) orbitName = 'The Moon';
+              if (maturity >= 50000) orbitName = 'Mars Orbit';
+              if (maturity >= 100000) orbitName = 'Jupiter';
+              if (maturity >= 500000) orbitName = 'Andromeda';
+              if (maturity >= 1000000) orbitName = 'Beyond the Stars';
+              missionStat.textContent = 'Orbit: ' + orbitName;
+
+              // Level badge
+              let level = 'Cadet';
+              if (maturity >= 1000) level = 'Orbit Cadet';
+              if (maturity >= 10000) level = 'Lunar Explorer';
+              if (maturity >= 50000) level = 'Martian Settler';
+              if (maturity >= 100000) level = 'Jovian Commander';
+              if (maturity >= 500000) level = 'Galactic Baron';
+              if (maturity >= 1000000) level = 'Cosmic Emperor';
+              levelBadge.textContent = level;
+
+              // Captain's Log
+              const log = getCaptainsLog(maturity, invested, years);
+              storyText.innerHTML = `<span style="font-size:1.5rem; margin-right:8px;">${log.emoji}</span>${log.text}`;
+              levelBadge.textContent = log.level;
+              missionStat.textContent = 'Orbit: ' + log.orbit;
+
+              // Confetti on major milestones
+              if (maturity >= 10000 && (years >= 5 || P >= 1000)) {
+                  fireConfetti();
+              }
+
+          }, 120);
+      }
+
+      // --- Events ---
+      [monthlyInput, rateInput, yearsInput].forEach(el => el.addEventListener('input', calculate));
+
+      calculate();
+
+      // Support link
+      bmcLink.href = 'https://buymeacoffee.com/yourname'; // <-- EDIT THIS
+
+      // Share
+      shareBtn.addEventListener('click', () => {
+          if (navigator.share) {
+              navigator.share({
+                  title: 'Wealth Rocket',
+                  text: 'Gamified SIP & investment calculator for global investors.',
+                  url: window.location.href
+              });
+          } else {
+              navigator.clipboard.writeText(window.location.href).then(() => {
+                  shareBtn.textContent = 'Copied!';
+                  setTimeout(() => shareBtn.textContent = 'Share', 1500);
+              });
+          }
+      });
+
+      // Resize confetti canvas
+      window.addEventListener('resize', () => {
+          const c = document.getElementById('confetti');
+          c.width = window.innerWidth;
+          c.height = window.innerHeight;
+      });
+  </script>
+
+  </body>
+  </html>
