@@ -50,17 +50,22 @@
 
           * { box-sizing: border-box; margin: 0; padding: 0; }
 
-          html { scroll-behavior: smooth; tap-highlight-color: transparent; }
+          html {
+              scroll-behavior: smooth;
+              tap-highlight-color: transparent;
+              background: var(--space);
+              background-attachment: fixed;
+              min-height: 100dvh;
+          }
 
           body {
               font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-              background: var(--space);
-              background-attachment: fixed;
+              background: transparent;
               color: var(--text);
               line-height: 1.6;
-              min-height: 100dvh;
               padding: env(safe-area-inset-top) 16px 16px 16px;
               overflow-x: hidden;
+              -webkit-overflow-scrolling: touch;
           }
 
           .container { max-width: 640px; margin: 0 auto; }
@@ -194,8 +199,8 @@
               background: var(--card);
               border: 1px solid var(--card-border);
               border-radius: 20px;
-              padding: 20px;
-              margin-bottom: 12px;
+              padding: 16px 14px;
+              margin-bottom: 10px;
               animation: fadeInUp 0.8s ease-out 0.3s both;
           }
 
@@ -204,13 +209,13 @@
               color: var(--muted);
               text-transform: uppercase;
               letter-spacing: 1.5px;
-              margin-bottom: 18px;
+              margin-bottom: 16px;
               display: flex;
               align-items: center;
               gap: 8px;
           }
 
-          .control-group { margin-bottom: 18px; }
+          .control-group { margin-bottom: 16px; }
 
           .control-group label {
               display: flex;
@@ -292,15 +297,15 @@
               background: rgba(0,0,0,0.4);
           }
 
-          /* Rocket Visual */
+          /* Rocket Visual - tighter */
           .rocket-section {
-              margin-bottom: 12px;
+              margin-bottom: 8px;
               animation: fadeIn 0.8s ease-out 0.4s both;
           }
 
           .rocket-wrap {
               position: relative;
-              height: 180px;
+              height: 130px;
               display: flex;
               align-items: center;
               justify-content: center;
@@ -339,7 +344,7 @@
 
           .mission-stat {
               text-align: center;
-              margin-top: 8px;
+              margin-top: 6px;
               font-size: 0.85rem;
               color: var(--muted);
           }
@@ -349,7 +354,7 @@
               display: grid;
               grid-template-columns: repeat(3, 1fr);
               gap: 10px;
-              margin-bottom: 14px;
+              margin-bottom: 12px;
               animation: fadeInUp 0.8s ease-out 0.5s both;
           }
 
@@ -357,7 +362,7 @@
               background: rgba(255, 255, 255, 0.06);
               border: 1px solid var(--card-border);
               border-radius: 16px;
-              padding: 16px 10px;
+              padding: 14px 10px;
               text-align: center;
               position: relative;
               overflow: hidden;
@@ -398,8 +403,8 @@
               background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(236,72,153,0.08));
               border: 1px solid rgba(255,255,255,0.18);
               border-radius: 18px;
-              padding: 20px;
-              margin-bottom: 14px;
+              padding: 16px 14px;
+              margin-bottom: 12px;
               animation: fadeIn 0.8s ease-out 0.6s both;
               color: var(--text);
           }
@@ -421,18 +426,18 @@
               font-weight: 500;
           }
 
-          /* Year Table */
+          /* Year Table - Centered */
           table {
               width: 100%;
               border-collapse: collapse;
-              margin-bottom: 14px;
+              margin-bottom: 12px;
               font-size: 0.85rem;
               animation: fadeIn 0.8s ease-out 0.7s both;
           }
 
           th, td {
               padding: 10px 9px;
-              text-align: left;
+              text-align: center;
               border-bottom: 1px solid var(--card-border);
           }
 
@@ -459,9 +464,9 @@
               background: rgba(255, 255, 255, 0.05);
               border: 1px solid var(--card-border);
               border-radius: 20px;
-              padding: 20px;
+              padding: 16px 14px;
               text-align: center;
-              margin-top: 20px;
+              margin-top: 16px;
               animation: fadeInUp 0.8s ease-out 0.8s both;
           }
 
@@ -521,7 +526,7 @@
 
           footer {
               text-align: center;
-              padding: 32px 0 16px;
+              padding: 24px 0 12px;
               color: var(--muted);
               font-size: 0.75rem;
           }
@@ -540,8 +545,8 @@
               .results-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
               .result-box { padding: 12px 8px; }
               .result-box .value { font-size: 1.1rem; }
-              .controls-section { padding: 18px 14px; }
-              .rocket-wrap { height: 150px; }
+              .controls-section { padding: 16px 12px; }
+              .rocket-wrap { height: 110px; }
               .slider-row { flex-direction: column; align-items: stretch; }
               input[type="number"] { width: 100%; }
           }
@@ -583,8 +588,8 @@
                   Monthly Investment <span class="slider-val" id="monthly-val">$500</span>
               </label>
               <div class="slider-row">
-                  <input type="range" id="monthly-slider" min="10" max="1000000" value="500" step="100">
-                  <input type="number" id="monthly-number" value="500" min="0" step="100">
+                  <input type="range" id="monthly-slider" min="10" max="1000000" value="500" step="1">
+                  <input type="number" id="monthly-number" value="500" min="0" step="any">
               </div>
               <span class="unit">Amount invested every month</span>
           </div>
@@ -654,6 +659,7 @@
               <a href="#" class="btn btn-bmc" id="bmc-link" target="_blank">Support via UPI</a>
               <button class="btn btn-outline" id="share-btn">Share</button>
           </div>
+          <p style="font-size:0.7rem; color:#64748b; margin-top:12px;">Replace the link with your own support page (PayPal, Ko-fi, etc.).</p>
       </div>
 
       <footer>
@@ -703,6 +709,9 @@
 
       let chartInstance = null;
       let calcTimeout = null;
+
+      // Tracks which amount input the user last touched, so we never clobber a typed value.
+      let amountSource = 'slider';
 
       // --- Currency Data ---
       const currencies = [
@@ -901,12 +910,11 @@
       function calculate() {
           clearTimeout(calcTimeout);
           calcTimeout = setTimeout(() => {
-              const P = parseFloat(monthlySlider.value) || parseFloat(monthlyNumber.value) || 0;
+              // Read from whichever input the user last touched — never overwrite a typed value.
+              const P = parseFloat(amountSource === 'slider' ? monthlySlider.value : monthlyNumber.value) || 0;
               const annualRate = parseFloat(rateInput.value) || 0;
               const years = parseFloat(yearsInput.value) || 0;
 
-              // Sync number box with slider
-              monthlyNumber.value = P;
               // Update slider display labels
               monthlyVal.textContent = formatMoney(P);
               rateVal.textContent = annualRate + '%';
@@ -990,10 +998,12 @@
 
       // --- Events ---
       monthlySlider.addEventListener('input', () => {
+          amountSource = 'slider';
           monthlyNumber.value = monthlySlider.value;
           calculate();
       });
       monthlyNumber.addEventListener('input', () => {
+          amountSource = 'number';
           let v = parseFloat(monthlyNumber.value) || 0;
           if (v < 0) v = 0;
           monthlySlider.value = v;
