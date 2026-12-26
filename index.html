@@ -11,7 +11,7 @@
       <meta name="keywords" content="SIP calculator, investment calculator, compound interest calculator, mutual fund calculator, recurring investment
   calculator, investment growth calculator, monthly investment calculator, SIP returns calculator, wealth calculator, financial planning calculator,
   investment maturity calculator, free investment calculator">
-      <meta name="author" content="SUmit K Banik">
+      <meta name="author" content="Sumit K Banik">
       <meta name="robots" content="index, follow">
       <meta name="theme-color" content="#6366f1">
 
@@ -58,8 +58,8 @@
               background-attachment: fixed;
               color: var(--text);
               line-height: 1.6;
-              min-height: 100vh;
-              padding: env(safe-area-inset-top) 16px env(safe-area-inset-bottom) 16px;
+              min-height: 100dvh;
+              padding: env(safe-area-inset-top) 16px 16px 16px;
               overflow-x: hidden;
           }
 
@@ -116,9 +116,10 @@
               animation: pulse 3s infinite;
           }
 
-          /* Currency Passport */
+          /* Currency Passport - CENTERED */
           .passport-section {
-              margin: 20px 0;
+              margin: 16px 0;
+              text-align: center;
               animation: fadeIn 0.8s ease-out 0.2s both;
           }
 
@@ -130,16 +131,21 @@
               margin-bottom: 14px;
               display: flex;
               align-items: center;
+              justify-content: center;
               gap: 8px;
           }
 
           .passport-grid {
-              display: grid;
-              grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+              display: flex;
+              flex-wrap: wrap;
               gap: 12px;
+              justify-content: center;
+              margin-bottom: 8px;
           }
 
           .currency-card {
+              flex: 0 0 auto;
+              min-width: 130px;
               background: var(--card);
               border: 2px solid var(--card-border);
               border-radius: 16px;
@@ -188,8 +194,8 @@
               background: var(--card);
               border: 1px solid var(--card-border);
               border-radius: 20px;
-              padding: 24px;
-              margin-bottom: 24px;
+              padding: 20px;
+              margin-bottom: 12px;
               animation: fadeInUp 0.8s ease-out 0.3s both;
           }
 
@@ -198,13 +204,13 @@
               color: var(--muted);
               text-transform: uppercase;
               letter-spacing: 1.5px;
-              margin-bottom: 20px;
+              margin-bottom: 18px;
               display: flex;
               align-items: center;
               gap: 8px;
           }
 
-          .control-group { margin-bottom: 22px; }
+          .control-group { margin-bottom: 18px; }
 
           .control-group label {
               display: flex;
@@ -213,6 +219,12 @@
               color: var(--muted);
               margin-bottom: 8px;
               font-weight: 600;
+          }
+
+          .slider-row {
+              display: flex;
+              gap: 10px;
+              align-items: center;
           }
 
           .slider-val {
@@ -262,15 +274,33 @@
               border: 2px solid white;
           }
 
+          input[type="number"] {
+              width: 90px;
+              padding: 10px 12px;
+              background: rgba(0,0,0,0.3);
+              border: 1px solid var(--card-border);
+              border-radius: 12px;
+              color: var(--text);
+              font-size: 0.95rem;
+              font-weight: 600;
+          }
+
+          input[type="number"]:focus {
+              outline: none;
+              border-color: var(--primary);
+              box-shadow: 0 0 0 4px var(--primary-glow);
+              background: rgba(0,0,0,0.4);
+          }
+
           /* Rocket Visual */
           .rocket-section {
-              margin-bottom: 24px;
+              margin-bottom: 12px;
               animation: fadeIn 0.8s ease-out 0.4s both;
           }
 
           .rocket-wrap {
               position: relative;
-              height: 200px;
+              height: 180px;
               display: flex;
               align-items: center;
               justify-content: center;
@@ -309,7 +339,7 @@
 
           .mission-stat {
               text-align: center;
-              margin-top: 16px;
+              margin-top: 8px;
               font-size: 0.85rem;
               color: var(--muted);
           }
@@ -318,8 +348,8 @@
           .results-grid {
               display: grid;
               grid-template-columns: repeat(3, 1fr);
-              gap: 12px;
-              margin-bottom: 24px;
+              gap: 10px;
+              margin-bottom: 14px;
               animation: fadeInUp 0.8s ease-out 0.5s both;
           }
 
@@ -327,7 +357,7 @@
               background: rgba(255, 255, 255, 0.06);
               border: 1px solid var(--card-border);
               border-radius: 16px;
-              padding: 18px 12px;
+              padding: 16px 10px;
               text-align: center;
               position: relative;
               overflow: hidden;
@@ -368,8 +398,8 @@
               background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(236,72,153,0.08));
               border: 1px solid rgba(255,255,255,0.18);
               border-radius: 18px;
-              padding: 24px;
-              margin-bottom: 24px;
+              padding: 20px;
+              margin-bottom: 14px;
               animation: fadeIn 0.8s ease-out 0.6s both;
               color: var(--text);
           }
@@ -377,17 +407,17 @@
           .story-section h3 {
               color: var(--accent);
               font-size: 1rem;
-              margin-bottom: 12px;
+              margin-bottom: 10px;
               display: flex;
               align-items: center;
               gap: 8px;
           }
 
           #story-text {
-              font-size: 1.05rem;
+              font-size: 1rem;
               color: var(--text);
               line-height: 1.6;
-              min-height: 60px;
+              min-height: 50px;
               font-weight: 500;
           }
 
@@ -395,13 +425,13 @@
           table {
               width: 100%;
               border-collapse: collapse;
-              margin-bottom: 24px;
+              margin-bottom: 14px;
               font-size: 0.85rem;
               animation: fadeIn 0.8s ease-out 0.7s both;
           }
 
           th, td {
-              padding: 11px 10px;
+              padding: 10px 9px;
               text-align: left;
               border-bottom: 1px solid var(--card-border);
           }
@@ -429,22 +459,22 @@
               background: rgba(255, 255, 255, 0.05);
               border: 1px solid var(--card-border);
               border-radius: 20px;
-              padding: 24px;
+              padding: 20px;
               text-align: center;
-              margin-top: 30px;
+              margin-top: 20px;
               animation: fadeInUp 0.8s ease-out 0.8s both;
           }
 
           .tip h3 {
               color: var(--accent);
-              margin-bottom: 12px;
+              margin-bottom: 10px;
               font-size: 1.1rem;
           }
 
           .tip p {
               color: var(--muted);
               font-size: 0.85rem;
-              margin-bottom: 18px;
+              margin-bottom: 14px;
           }
 
           .btn-group {
@@ -491,7 +521,7 @@
 
           footer {
               text-align: center;
-              padding: 40px 0 20px;
+              padding: 32px 0 16px;
               color: var(--muted);
               font-size: 0.75rem;
           }
@@ -508,10 +538,12 @@
           /* Responsive */
           @media (max-width: 480px) {
               .results-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
-              .result-box { padding: 14px 8px; }
+              .result-box { padding: 12px 8px; }
               .result-box .value { font-size: 1.1rem; }
-              .controls-section { padding: 20px 16px; }
-              .rocket-wrap { height: 160px; }
+              .controls-section { padding: 18px 14px; }
+              .rocket-wrap { height: 150px; }
+              .slider-row { flex-direction: column; align-items: stretch; }
+              input[type="number"] { width: 100%; }
           }
 
           @media (max-width: 360px) {
@@ -534,6 +566,12 @@
       <section class="passport-section">
           <h2>🎫 Choose Your Financial Destination</h2>
           <div class="passport-grid" id="passport-grid"></div>
+          <div id="custom-currency-wrap" style="display:none; margin-top: 12px; text-align: center;">
+              <input type="text" id="custom-symbol-input" maxlength="5" placeholder="Enter symbol (e.g. ₿, R$, Kč)"
+                     style="padding: 10px 14px; border-radius: 12px; border: 1px solid var(--card-border); background: rgba(0,0,0,0.3); color: var(--text);
+  font-size: 1rem; max-width: 200px; width: 100%;">
+              <p style="font-size:0.7rem; color:var(--muted); margin-top:6px;">Type your currency symbol and press Enter</p>
+          </div>
       </section>
 
       <!-- Controls -->
@@ -544,7 +582,10 @@
               <label>
                   Monthly Investment <span class="slider-val" id="monthly-val">$500</span>
               </label>
-              <input type="range" id="monthly" min="10" max="10000" value="500" step="10">
+              <div class="slider-row">
+                  <input type="range" id="monthly-slider" min="10" max="1000000" value="500" step="100">
+                  <input type="number" id="monthly-number" value="500" min="0" step="100">
+              </div>
               <span class="unit">Amount invested every month</span>
           </div>
 
@@ -613,12 +654,11 @@
               <a href="#" class="btn btn-bmc" id="bmc-link" target="_blank">Support via UPI</a>
               <button class="btn btn-outline" id="share-btn">Share</button>
           </div>
-          <p style="font-size:0.7rem; color:#64748b; margin-top:12px;">Replace the link with your own support page (PayPal, Ko-fi, etc.).</p>
       </div>
 
       <footer>
           <p>Built with vanilla JS. Runs entirely in your browser. No data leaves your device.</p>
-          <p>&copy; <span id="year"></span> SUmit K Banik</p>
+          <p>&copy; <span id="year"></span> Sumit K Banik</p>
       </footer>
   </div>
 
@@ -636,8 +676,10 @@
       let currentSymbol = '$';
       let currentCode = 'USD';
       let currentTheme = '#6366f1';
+      let customMode = false;
 
-      const monthlyInput = document.getElementById('monthly');
+      const monthlySlider = document.getElementById('monthly-slider');
+      const monthlyNumber = document.getElementById('monthly-number');
       const rateInput = document.getElementById('rate');
       const yearsInput = document.getElementById('years');
       const monthlyVal = document.getElementById('monthly-val');
@@ -655,6 +697,9 @@
       const rocketTrail = document.getElementById('rocket-trail');
       const bmcLink = document.getElementById('bmc-link');
       const shareBtn = document.getElementById('share-btn');
+
+      const customInputWrap = document.getElementById('custom-currency-wrap');
+      const customInput = document.getElementById('custom-symbol-input');
 
       let chartInstance = null;
       let calcTimeout = null;
@@ -688,6 +733,8 @@
           card.addEventListener('click', () => {
               currencyBtns.forEach(b => b.classList.remove('active'));
               card.classList.add('active');
+              customMode = false;
+              customInputWrap.style.display = 'none';
               currentSymbol = c.symbol;
               currentCode = c.code;
               currentTheme = themeColors[c.code] || '#6366f1';
@@ -696,6 +743,30 @@
           });
           passportGrid.appendChild(card);
           currencyBtns.push(card);
+      });
+
+      // Custom button
+      const customBtn = document.createElement('button');
+      customBtn.className = 'currency-card';
+      customBtn.innerHTML = `<span class="flag">✏️</span><div class="name">Custom</div><div class="tag">Your symbol</div>`;
+      customBtn.addEventListener('click', () => {
+          currencyBtns.forEach(b => b.classList.remove('active'));
+          customBtn.classList.add('active');
+          customMode = true;
+          customInputWrap.style.display = 'block';
+          customInput.focus();
+          currentSymbol = customInput.value.trim() || '¤';
+          currentCode = 'CUSTOM';
+          currentTheme = '#818cf8';
+          document.documentElement.style.setProperty('--primary', currentTheme);
+          calculate();
+      });
+      passportGrid.appendChild(customBtn);
+      currencyBtns.push(customBtn);
+
+      customInput.addEventListener('input', () => {
+          currentSymbol = customInput.value.trim() || '¤';
+          calculate();
       });
 
       // --- Formatting ---
@@ -830,10 +901,12 @@
       function calculate() {
           clearTimeout(calcTimeout);
           calcTimeout = setTimeout(() => {
-              const P = parseFloat(monthlyInput.value) || 0;
+              const P = parseFloat(monthlySlider.value) || parseFloat(monthlyNumber.value) || 0;
               const annualRate = parseFloat(rateInput.value) || 0;
               const years = parseFloat(yearsInput.value) || 0;
 
+              // Sync number box with slider
+              monthlyNumber.value = P;
               // Update slider display labels
               monthlyVal.textContent = formatMoney(P);
               rateVal.textContent = annualRate + '%';
@@ -916,7 +989,17 @@
       }
 
       // --- Events ---
-      [monthlyInput, rateInput, yearsInput].forEach(el => el.addEventListener('input', calculate));
+      monthlySlider.addEventListener('input', () => {
+          monthlyNumber.value = monthlySlider.value;
+          calculate();
+      });
+      monthlyNumber.addEventListener('input', () => {
+          let v = parseFloat(monthlyNumber.value) || 0;
+          if (v < 0) v = 0;
+          monthlySlider.value = v;
+          calculate();
+      });
+      [rateInput, yearsInput].forEach(el => el.addEventListener('input', calculate));
 
       calculate();
 
